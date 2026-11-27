@@ -157,10 +157,128 @@ window.JAMH_DATA = {
             "volume": 1,
             "issue": 3,
             "period": "January-March 2026",
-            "sections": [],
-            "articleCount": 0
+            "sections": [
+                {
+                    "type": "Review Articles",
+                    "order": 1,
+                    "articles": [
+                        {
+                            "title": "The Binge Watching–Loneliness Paradox: Exploring the Relationship and Cognitive Consequences",
+                            "authors": "Milisha Prasad and Vikas Kumar Sharma",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue3/binge-watching-loneliness-paradox.pdf"
+                        },
+                        {
+                            "title": "Efficacy of Neurofeedback in Substance Use Disorder",
+                            "authors": "Ms. Yashi Srivastava and Mr. Satyadhar Dwivedi",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue3/efficacy-of-neurofeedback-in-sud.pdf"
+                        }
+                    ]
+                },
+                {
+                    "type": "Original Articles",
+                    "order": 2,
+                    "articles": [
+                        {
+                            "title": "Examining the Relationship Between Internet Addiction and Loneliness in College Students",
+                            "authors": "Naisha Singh and Dr. Deepak Kumar",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue3/internet-addiction-and-loneliness.pdf"
+                        },
+                        {
+                            "title": "The Impact of Neuroticism on Subjective Well-Being and Leisure Satisfaction",
+                            "authors": "Kajol Santosh Singh and Dr. Arvind Kakulte",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue3/neuroticism-subjective-wellbeing-leisure.pdf"
+                        },
+                        {
+                            "title": "Predictors of Death Anxiety Among Cancer Patients: The Role of Personality Traits",
+                            "authors": "Imonenla N Imsong and Lovika P. Shikhu",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue3/predictors-of-death-anxiety-cancer.pdf"
+                        },
+                        {
+                            "title": "Digital Dependency and Sleep Quality Among Young Adults Across Academic Disciplines and Educational Levels",
+                            "authors": "Impolong Changkiri and Lovika P. Shikhu",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue3/digital-dependency-and-sleep-quality.pdf"
+                        },
+                        {
+                            "title": "Digital Dependence in the Form of Cyberchondrias in Cancer Journey",
+                            "authors": "Sanjog Gill and Dr. Neha Jain",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue3/cyberchondria-in-cancer-journey.pdf"
+                        }
+                    ]
+                }
+            ],
+            "articleCount": 7
+        },
+        {
+            "title": "Volume 1, Issue 4 (April-June 2026)",
+            "volume": 1,
+            "issue": 4,
+            "period": "April-June 2026",
+            "sections": [
+                {
+                    "type": "Review Articles",
+                    "order": 1,
+                    "articles": [
+                        {
+                            "title": "When Work Feels Right: Exploring the Psychological Well-Being Benefits of Job Satisfaction Among Gen Z Workers",
+                            "authors": "Ajit Kumar and Dr. Janak Kumari Shrivastava",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue4/job-satisfaction-wellbeing-gen-z.pdf"
+                        },
+                        {
+                            "title": "Interventions for Digital Addiction and Mindful Usage",
+                            "authors": "Madhusweta Sharma, Tandrali Kalita, and Dr. Bidita Das",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue4/interventions-digital-addiction-mindful-usage.pdf"
+                        }
+                    ]
+                },
+                {
+                    "type": "Original Articles",
+                    "order": 2,
+                    "articles": [
+                        {
+                            "title": "Psychological Impact of Problematic Social Media Usage",
+                            "authors": "Ujjwal Sharma, Divya Sharma, Anushvi Sharma, Jagmeet Kour, and Taniya Sharma",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue4/psychological-impact-problematic-social-media.pdf"
+                        },
+                        {
+                            "title": "A Study on the Mental Health of Urban Middle-Class Women in Nagaland",
+                            "authors": "M Aying Walem and Dr. Limala",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue4/mental-health-urban-middle-class-women-nagaland.pdf"
+                        },
+                        {
+                            "title": "The Role of Mentalization in Mediating the Relationship Between Attachment and Perceived Stress among University Students",
+                            "authors": "Jason Puro",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue4/mentalization-attachment-perceived-stress.pdf"
+                        },
+                        {
+                            "title": "Mentalization and Alexithymia among Adolescents With and Without Exposure to Trauma",
+                            "authors": "Kezhasenuo Kesiezie and Lovika P. Shikhu",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue4/mentalization-alexithymia-adolescents-trauma.pdf"
+                        },
+                        {
+                            "title": "Parental Sense of Competence in Raising Children with Intellectual and Developmental Disabilities",
+                            "authors": "Sopfunuo Licey Vizo and Lovika P. Shikhu",
+                            "pages": "",
+                            "viewUrl": "articles/vol1-issue4/parental-sense-competence-idd.pdf"
+                        }
+                    ]
+                }
+            ],
+            "articleCount": 7
         }
     ],
-    "totalIssues": 3,
-    "lastUpdated": "2026-01-15T13:40:00.000Z"
+    "totalIssues": 4,
+    "lastUpdated": "2026-11-28T01:31:00.000Z"
 };
