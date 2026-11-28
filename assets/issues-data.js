@@ -403,7 +403,7 @@ window.JAMH_DATA = {
                 }
             ],
             "articleCount": 7
-        } 
+        }
     ],
     "totalIssues": 6,
     "lastUpdated": "2026-11-28T23:29:00.000Z"
