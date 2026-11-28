@@ -73,6 +73,36 @@
             background: var(--accent-amber);
         }
 
+        .paper {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-200, #e5e7eb);
+        }
+
+        .paper:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .paper h3 {
+            margin-bottom: 0.35rem;
+        }
+
+        .paper h3 a {
+            color: var(--primary-700, #1b365d);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        .paper h3 a:hover {
+            text-decoration: underline;
+        }
+
+        .paper .meta {
+            color: var(--gray-600, #4b5563);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
         .loading-spinner {
             text-align: center;
             padding: 4rem 2rem;
@@ -97,7 +127,7 @@
                 <a href="index.html" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
                     <span class="logo-text">JAMH</span>
                     <span class="logo-separator">|</span>
-                    <span class="society-name">Society of Addiction Psychology</span>
+                    <span class="society-name">Society for Addiction Psychology</span>
                     <img src="images/logos/SFAP.png" alt="SAP Logo" class="header-logo">
                 </a>
             </div>
@@ -140,9 +170,9 @@
     <script src="assets/issues-data.js"></script>
     <script src="assets/articles-loader.js"></script>
     <script>
-        // Get issue ID from URL parameter
+        // Get issue ID from URL parameter (defaults to Volume 2, Issue 1 if not specified)
         const urlParams = new URLSearchParams(window.location.search);
-        const issueId = urlParams.get('id');
+        const issueId = urlParams.get('id') || 'vol2-issue1';
 
         // Header scroll effect
         const header = document.getElementById('mainHeader');
@@ -159,30 +189,33 @@
             const headerEl = document.getElementById('issue-header');
             const containerEl = document.getElementById('articles-container');
 
-            if (!issueId) {
-                showError('No issue specified. Please select an issue from the main page.');
-                return;
-            }
-
             try {
-                // Fetch issue data
-                const issue = await getIssue(decodeURIComponent(issueId));
+                const requestedId = decodeURIComponent(issueId);
+                let issue = await getIssue(requestedId);
+
+                // Fallback match by volume/issue or slug if loader matches by title only
+                if (!issue && window.JAMH_DATA && Array.isArray(window.JAMH_DATA.issues)) {
+                    const norm = requestedId.trim().toLowerCase();
+                    issue = window.JAMH_DATA.issues.find(item =>
+                        String(item.id || '').toLowerCase() === norm ||
+                        String(item.title || '').toLowerCase() === norm ||
+                        String(item.title || '').toLowerCase().includes(norm) ||
+                        (norm.includes('vol2') && norm.includes('issue1') && Number(item.volume) === 2 && Number(item.issue) === 1)
+                    ) || window.JAMH_DATA.issues[0] || null;
+                }
 
                 if (!issue) {
                     showError(`Issue not found: ${issueId}`);
                     return;
                 }
 
-                // Update page title
-                document.getElementById('page-title').textContent = `${issue.title} | JAMH`;
+                document.getElementById('page-title').textContent = `${issue.title || `Volume ${issue.volume}, Issue ${issue.issue}`} | JAMH`;
 
-                // Render issue header
                 headerEl.innerHTML = `
           <h1>Volume ${issue.volume}, Issue ${issue.issue}</h1>
           <p class="issue-meta">${issue.period} • ISSN 3107-8338 (Print)</p>
         `;
 
-                // Render article sections
                 if (issue.sections && issue.sections.length > 0) {
                     containerEl.innerHTML = issue.sections.map(section => renderSection(section)).join('');
                 } else {
@@ -201,54 +234,44 @@
             }
         }
 
-        /**
-         * Render a section (Review Articles, Original Articles, etc.)
-         */
         function renderSection(section) {
-            const badgeClass = getBadgeClass(section.type);
-            const articles = section.articles.map(article => renderArticle(article)).join('');
+            const sectionLabel = section.type || section.name || 'Articles';
+            const badgeClass = getBadgeClass(sectionLabel);
+            const articles = (section.articles || []).map(article => renderArticle(article)).join('');
 
             return `
         <div class="articles-section">
-          <span class="article-type-badge ${badgeClass}">${section.type}</span>
+          <span class="article-type-badge ${badgeClass}">${sectionLabel}</span>
           ${articles}
         </div>
       `;
         }
 
-        /**
-         * Render a single article
-         */
         function renderArticle(article) {
             const metaParts = [];
             if (article.authors) metaParts.push(article.authors);
             if (article.pages) metaParts.push(`pp. ${article.pages}`);
             const meta = metaParts.join(' • ');
+            const pdfUrl = article.viewUrl || article.pdf || '#';
 
             return `
         <div class="paper" role="article">
           <h3>
-            <a href="${article.viewUrl}" target="_blank" rel="noopener">${article.title}</a>
+            <a href="${pdfUrl}" target="_blank" rel="noopener" title="Open PDF">${article.title}</a>
           </h3>
           ${meta ? `<p class="meta">${meta}</p>` : ''}
         </div>
       `;
         }
 
-        /**
-         * Get badge CSS class based on section type
-         */
         function getBadgeClass(sectionType) {
-            const type = sectionType.toLowerCase();
+            const type = String(sectionType || '').toLowerCase();
             if (type.includes('review')) return 'review';
             if (type.includes('original')) return 'original';
             if (type.includes('case')) return 'case';
             return '';
         }
 
-        /**
-         * Show error message
-         */
         function showError(message) {
             const headerEl = document.getElementById('issue-header');
             const containerEl = document.getElementById('articles-container');
@@ -262,7 +285,6 @@
       `;
         }
 
-        // Load issue on page load
         loadIssue();
     </script>
 </body>
