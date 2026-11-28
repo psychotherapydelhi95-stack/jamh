@@ -277,8 +277,71 @@ window.JAMH_DATA = {
                 }
             ],
             "articleCount": 7
+        },
+        {
+            "title": "Volume 2, Issue 1 (July-September 2026)",
+            "volume": 2,
+            "issue": 1,
+            "period": "July-September 2026",
+            "sections": [
+                {
+                    "type": "Review Articles",
+                    "order": 1,
+                    "articles": [
+                        {
+                            "title": "Environmental Identity, Culture, and Mental Health: A Review of Their Interconnections for a Sustainable Future",
+                            "authors": "Rinki Hooda and Nudrat Jahan",
+                            "pages": "3–7",
+                            "viewUrl": "articles/vol2-issue1/environmental-identity-culture-mental-health.pdf"
+                        },
+                        {
+                            "title": "Exploring the Association Between Personality Traits and Adolescent Well-Being in Online Education: A Review",
+                            "authors": "Rashmi Motwani and Ritu Raj",
+                            "pages": "8–12",
+                            "viewUrl": "articles/vol2-issue1/personality-traits-adolescent-wellbeing-online.pdf"
+                        }
+                    ]
+                },
+                {
+                    "type": "Original Articles",
+                    "order": 2,
+                    "articles": [
+                        {
+                            "title": "AI Companions and Loneliness Among Young Adults",
+                            "authors": "Tanya Kaushik and A. Dutta",
+                            "pages": "13–21",
+                            "viewUrl": "articles/vol2-issue1/ai-companions-loneliness-young-adults.pdf"
+                        },
+                        {
+                            "title": "The Influence of Social Media Usage on Social Interactions Among Undergraduate Students in India",
+                            "authors": "Payel Roy, Tejaswini Padikkal, and Gargi",
+                            "pages": "22–26",
+                            "viewUrl": "articles/vol2-issue1/social-media-usage-social-interactions-ug.pdf"
+                        },
+                        {
+                            "title": "Exploring the Relationship Between Monetary Gifts and Gratitude",
+                            "authors": "Tanisha Malik and Vandana Singh",
+                            "pages": "27–31",
+                            "viewUrl": "articles/vol2-issue1/monetary-gifts-and-gratitude.pdf"
+                        },
+                        {
+                            "title": "Beyond Cravings: A Qualitative Enquiry into Food Addiction and Withdrawal",
+                            "authors": "Rama Joshi, Trisha Gajria, Heenakshi Bhansali, and Sanchi Agarwal",
+                            "pages": "32–37",
+                            "viewUrl": "articles/vol2-issue1/beyond-cravings-food-addiction-withdrawal.pdf"
+                        },
+                        {
+                            "title": "Happiness and Its Correlates",
+                            "authors": "Roopal Bhardwaj and Kriti Vyas",
+                            "pages": "38–44",
+                            "viewUrl": "articles/vol2-issue1/happiness-and-its-correlates.pdf"
+                        }
+                    ]
+                }
+            ],
+            "articleCount": 7
         }
     ],
-    "totalIssues": 4,
-    "lastUpdated": "2026-11-28T01:31:00.000Z"
+    "totalIssues": 5,
+    "lastUpdated": "2026-11-28T20:54:00.000Z"
 };
