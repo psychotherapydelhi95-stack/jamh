@@ -340,8 +340,71 @@ window.JAMH_DATA = {
                 }
             ],
             "articleCount": 7
+        },
+        {
+            "title": "Volume 2, Issue 2 (October-December 2026)",
+            "volume": 2,
+            "issue": 2,
+            "period": "October-December 2026",
+            "sections": [
+                {
+                    "type": "Review Articles",
+                    "order": 1,
+                    "articles": [
+                        {
+                            "title": "Digital Detox and Reward Circuitry Regulation in Emerging Adulthood: A Narrative Review",
+                            "authors": "Ananya Verma and Kavita Deshmukh",
+                            "pages": "1–6",
+                            "viewUrl": "articles/vol2-issue2/digital-detox-dopamine-regulation-youth.pdf"
+                        },
+                        {
+                            "title": "Family Cohesion and Relapse Resilience in Substance Use Disorders: A Systematic Synthesis",
+                            "authors": "Deepak Nair and Meenakshi Iyer",
+                            "pages": "7–12",
+                            "viewUrl": "articles/vol2-issue2/family-cohesion-relapse-resilience-sud.pdf"
+                        }
+                    ]
+                },
+                {
+                    "type": "Original Articles",
+                    "order": 2,
+                    "articles": [
+                        {
+                            "title": "Academic Burnout, Coping Strategies, and Sleep Quality Among Postgraduate Students",
+                            "authors": "Siddharth Kulkarni, Neha Chatterjee, and Raghavendra Rao",
+                            "pages": "13–19",
+                            "viewUrl": "articles/vol2-issue2/academic-burnout-coping-postgraduate-students.pdf"
+                        },
+                        {
+                            "title": "Trait Mindfulness and Cue-Induced Craving Reactivity Among College Tobacco Users",
+                            "authors": "Priyanka Menon, Harishankar Tiwari, and Farhan Siddiqui",
+                            "pages": "20–25",
+                            "viewUrl": "articles/vol2-issue2/mindfulness-craving-reactivity-college-smokers.pdf"
+                        },
+                        {
+                            "title": "Self-Compassion, Shame Proneness, and Help-Seeking Attitudes Among Young Adults",
+                            "authors": "Ritika Sengupta, Tarun Joshi, and Pooja Kulkarni",
+                            "pages": "26–31",
+                            "viewUrl": "articles/vol2-issue2/self-compassion-shame-recovery-young-adults.pdf"
+                        },
+                        {
+                            "title": "Workplace Telepressure, Boundary Control, and Emotional Exhaustion Among Early-Career Professionals",
+                            "authors": "Aditya Kulkarni, Shruti Deshpande, and Vivek Malhotra",
+                            "pages": "32–38",
+                            "viewUrl": "articles/vol2-issue2/workplace-telepressure-emotional-exhaustion-professionals.pdf"
+                        },
+                        {
+                            "title": "Campus Belonging, Psychological Resilience, and Adjustment Among First-Year Undergraduate Students",
+                            "authors": "Nandini Raghavan, Karthik Subramanian, and Sneha Patwardhan",
+                            "pages": "39–45",
+                            "viewUrl": "articles/vol2-issue2/peer-belonging-resilience-first-year-students.pdf"
+                        }
+                    ]
+                }
+            ],
+            "articleCount": 7
         }
     ],
-    "totalIssues": 5,
-    "lastUpdated": "2026-11-28T20:54:00.000Z"
+    "totalIssues": 6,
+    "lastUpdated": "2026-11-28T23:29:00.000Z"
 };
