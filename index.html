@@ -13,6 +13,51 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .board-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin: 0.65rem 0 1.25rem;
+      font-size: 0.95rem;
+      color: var(--gray-700);
+    }
+    .board-role-label {
+      font-weight: 700;
+      color: var(--primary-700);
+    }
+    .board-name-btn {
+      background: var(--primary-100, #e6f0fa);
+      color: var(--primary-700, #1b365d);
+      border: 1px solid var(--primary-300, #b8d0eb);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .board-name-btn:hover,
+    .board-name-btn[aria-expanded="true"] {
+      background: var(--primary-700, #1b365d);
+      color: #ffffff;
+    }
+    .board-info-panel {
+      display: none;
+      margin: -0.5rem 0 1.25rem;
+      padding: 0.85rem 1.1rem;
+      background: #f4f8fc;
+      border-left: 4px solid var(--primary-500, #2b4c7e);
+      border-radius: 0.5rem;
+      color: var(--gray-800);
+      font-size: 0.95rem;
+    }
+    .board-info-panel.is-open {
+      display: block;
+    }
+  </style>
 </head>
 
 <body>
@@ -57,6 +102,18 @@
   </section>
 
   <main class="container" id="main">
+    <!-- EDITOR-IN-CHIEF (placed right before About the Journal) -->
+    <section id="editor-in-chief" class="section-card" aria-labelledby="editor-in-chief-heading">
+      <h2 id="editor-in-chief-heading">Editor-in-Chief</h2>
+      <div class="card"
+        style="background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%); border-left: 4px solid var(--primary-500);">
+        <h4 style="color: var(--primary-700); margin-bottom: 0.5rem;">Dr. Naveen Grover</h4>
+        <p style="margin: 0.25rem 0; color: var(--gray-700);">Room No. 121, Academic Block, IHBAS, Delhi–110095</p>
+        <p style="margin: 0.25rem 0;"><strong>Email:</strong> <a
+            href="mailto:jamh.editor@gmail.com">jamh.editor@gmail.com</a></p>
+      </div>
+    </section>
+
     <!-- ABOUT -->
     <section id="about" class="section-card" aria-labelledby="about-heading">
       <h2 id="about-heading">About the Journal</h2>
@@ -197,7 +254,7 @@
       </div>
     </section>
 
-    <!-- EDITORS -->
+    <!-- EDITORS (Associate Editor card removed) -->
     <section id="editors" class="section-card" aria-labelledby="editors-heading">
       <h2 id="editors-heading">Editors</h2>
 
@@ -208,26 +265,6 @@
         <p style="margin: 0.25rem 0; color: var(--gray-700);">Room No. 121, Academic Block, IHBAS, Delhi–110095</p>
         <p style="margin: 0.25rem 0;"><strong>Email:</strong> <a
             href="mailto:jamh.editor@gmail.com">jamh.editor@gmail.com</a></p>
-      </div>
-
-      <h3 style="color: var(--primary-700); margin-top: 2.5rem; margin-bottom: 1.5rem;">Associate Editors</h3>
-      <div style="display: grid; gap: 1rem;">
-        <div class="card">
-          <h4 style="margin-bottom: 0.5rem;">Dr. Ajay Goyal</h4>
-          <p style="margin: 0.25rem 0; color: var(--gray-600);">Dept of Psychosocial Support in Disaster Management</p>
-          <p style="margin: 0.25rem 0; color: var(--gray-600);">NIMHANS Bengaluru 560029</p>
-          <p style="margin: 0.25rem 0; font-size: 0.875rem;"><a
-              href="https://nimhans.ac.in/psychosocial-support-disaster-management/" target="_blank" rel="noopener">View
-              Profile</a></p>
-        </div>
-        <div class="card">
-          <h4 style="margin-bottom: 0.5rem;">Dr. Azmat Jahan</h4>
-          <p style="margin: 0.25rem 0; color: var(--gray-600);">Faculty of Humanities and Social Sciences</p>
-          <p style="margin: 0.25rem 0; color: var(--gray-600);">Vishwakarma University Pune - 411 048</p>
-          <p style="margin: 0.25rem 0; font-size: 0.875rem;"><a
-              href="https://www.vupune.ac.in/faculty-profile/dr-azmat-jahan" target="_blank" rel="noopener">View
-              Profile</a></p>
-        </div>
       </div>
     </section>
 
@@ -340,6 +377,30 @@
 
     window.addEventListener('scroll', highlightNav, { passive: true });
     highlightNav();
+
+    // Toggle editor bio info on single click
+    function toggleEditorInfo(panelId, infoText, triggerBtn) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+
+      const isSameOpen = panel.classList.contains('is-open') && panel.dataset.activeInfo === infoText;
+      const groupContainer = triggerBtn.closest('.volume-group-block');
+      if (groupContainer) {
+        groupContainer.querySelectorAll('.board-name-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      }
+
+      if (isSameOpen) {
+        panel.classList.remove('is-open');
+        panel.textContent = '';
+        panel.dataset.activeInfo = '';
+        triggerBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        panel.innerHTML = infoText;
+        panel.dataset.activeInfo = infoText;
+        panel.classList.add('is-open');
+        triggerBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
   </script>
 
   <script src="assets/issues-data.js"></script>
@@ -380,16 +441,57 @@
 
         let html = '';
         Object.keys(volumeGroups).sort().forEach(volume => {
+          const volNum = Number(volume);
           const volumeIssues = volumeGroups[volume];
           const minIssue = Math.min(...volumeIssues.map(i => i.issue));
           const maxIssue = Math.max(...volumeIssues.map(i => i.issue));
+          const panelId = `editor-info-vol-${volNum}`;
 
           html += `
-            <h3 style="font-size: 1.25rem; color: var(--gray-900); margin-bottom: 1rem;">
-              Volume ${volume}, Issue${volumeIssues.length > 1 ? 's' : ''} ${minIssue}${maxIssue !== minIssue ? '–' + maxIssue : ''}
-            </h3>
-            <div style="display: grid; gap: 1rem; margin-bottom: 2rem;">
+            <div class="volume-group-block" style="margin-bottom: 2rem;">
+              <h3 style="font-size: 1.25rem; color: var(--gray-900); margin-bottom: 0.5rem;">
+                Volume ${volume}, Issue${volumeIssues.length > 1 ? 's' : ''} ${minIssue}${maxIssue !== minIssue ? '–' + maxIssue : ''}
+              </h3>
           `;
+
+          if (volNum === 1) {
+            html += `
+              <div class="board-bar">
+                <span class="board-role-label">Associate Editors:</span>
+                <button type="button" class="board-name-btn" aria-expanded="false"
+                  onclick="toggleEditorInfo('${panelId}', '<strong>Dr. Ajay Goyal</strong> — Associate Editor, Dept of Psychosocial Support in Disaster Management, NIMHANS Bengaluru 560029', this)">
+                  Dr. Ajay Goyal
+                </button>
+                <button type="button" class="board-name-btn" aria-expanded="false"
+                  onclick="toggleEditorInfo('${panelId}', '<strong>Dr. Azmat Jahan</strong> — Associate Editor, Faculty of Humanities and Social Sciences, Vishwakarma University Pune - 411 048', this)">
+                  Dr. Azmat Jahan
+                </button>
+                <span class="board-role-label" style="margin-left: 0.5rem;">Assistant Editor:</span>
+                <button type="button" class="board-name-btn" aria-expanded="false"
+                  onclick="toggleEditorInfo('${panelId}', '<strong>Dr. Ashok K Patel</strong> — Asst Professor Clinical Psychology AMITY Gwalior', this)">
+                  Dr. Ashok K Patel
+                </button>
+              </div>
+              <div id="${panelId}" class="board-info-panel" role="region" aria-live="polite"></div>
+            `;
+          } else if (volNum === 2) {
+            html += `
+              <div class="board-bar">
+                <span class="board-role-label">Associate Editors:</span>
+                <button type="button" class="board-name-btn" aria-expanded="false"
+                  onclick="toggleEditorInfo('${panelId}', '<strong>Dr. Lovika P Shiku</strong> — Assistant Professor Psychology Nagaland University', this)">
+                  Dr. Lovika P Shiku
+                </button>
+                <button type="button" class="board-name-btn" aria-expanded="false"
+                  onclick="toggleEditorInfo('${panelId}', '<strong>Dr. Ujjawal Sharma</strong> — Assistant Professor Psychology Jammu University', this)">
+                  Dr. Ujjawal Sharma
+                </button>
+              </div>
+              <div id="${panelId}" class="board-info-panel" role="region" aria-live="polite"></div>
+            `;
+          }
+
+          html += `<div style="display: grid; gap: 1rem;">`;
 
           volumeIssues.forEach(issue => {
             const status = getIssueStatus(issue);
@@ -412,7 +514,7 @@
             `;
           });
 
-          html += '</div>';
+          html += `</div></div>`;
         });
 
         container.innerHTML = html;
