@@ -2,22 +2,41 @@ name: Convert Article DOCX to PDF
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "articles/vol2-issue1/*.docx"
+  workflow_dispatch:
 
 jobs:
   build-pdfs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
       - name: Install LibreOffice
-        run: sudo apt-get update && sudo apt-get install -y libreoffice-writer fonts-liberation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer fonts-liberation fonts-dejavu
+
       - name: Convert DOCX to PDF
-        run: libreoffice --headless --convert-to pdf articles/vol2-issue1/*.docx --outdir articles/vol2-issue1/
-      - name: Commit generated PDFs
+        run: |
+          mkdir -p articles/vol2-issue1
+          libreoffice --headless --convert-to pdf articles/vol2-issue1/*.docx --outdir articles/vol2-issue1/
+
+      - name: Commit and push generated PDFs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add articles/vol2-issue1/*.pdf
-          git diff --staged --quiet || git commit -m "Build Volume 2 Issue 1 article PDFs"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Build Volume 2 Issue 1 article PDFs"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No new or updated PDFs to commit."
+          fi
