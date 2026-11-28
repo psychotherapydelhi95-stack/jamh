@@ -8,19 +8,12 @@ on:
       - "articles/vol2-issue1/*.docx"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
   build-pdfs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: true
 
       - name: Install LibreOffice
         run: |
@@ -29,25 +22,12 @@ jobs:
 
       - name: Convert DOCX to PDF
         run: |
-          mkdir -p articles/vol2-issue1
-          libreoffice --headless --convert-to pdf articles/vol2-issue1/*.docx --outdir articles/vol2-issue1/
+          mkdir -p pdf_output
+          libreoffice --headless --convert-to pdf articles/vol2-issue1/*.docx --outdir pdf_output/
+          ls -la pdf_output/
 
-      - name: Commit and push generated PDFs
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add articles/vol2-issue1/*.pdf
-          if ! git diff --staged --quiet; then
-            git commit -m "Build Volume 2 Issue 1 article PDFs"
-            for attempt in 1 2 3; do
-              git fetch origin main
-              git rebase origin/main
-              if git push origin main; then
-                break
-              fi
-              echo "Push attempt $attempt failed; retrying..."
-              sleep 2
-            done
-          else
-            echo "No new or updated PDFs to commit."
-          fi
+      - name: Upload converted PDFs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vol2-issue1-pdfs
+          path: pdf_output/*.pdf
