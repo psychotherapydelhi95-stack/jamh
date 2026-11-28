@@ -18,21 +18,21 @@
 <body>
   <header id="mainHeader">
     <div class="nav-inner">
-      <div class="logo-section">
-        <a href="index.html" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
+      <div class="logo-section" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="index.html" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
           <span class="logo-text">JAMH</span>
           <span class="logo-separator">|</span>
-
-
-          <a href="https://www.addictionpsychology.in/" target="_blank" rel="noopener"><span
-              class="society-name">Society for Addiction Psychology</span> <img src="images/logos/SFAP.png"
-              alt="SAP Logo" class="header-logo"></a></p>
+        </a>
+        <a href="https://www.addictionpsychology.in/" target="_blank" rel="noopener"
+          style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+          <span class="society-name">Society for Addiction Psychology</span>
+          <img src="images/logos/SFAP.png" alt="SAP Logo" class="header-logo">
         </a>
       </div>
       <nav aria-label="Main navigation">
         <ul>
           <li><a href="#about">About</a></li>
-          <li><a href="#editorial board">Editorial Board</a></li>
+          <li><a href="#editorial-board">Editorial Board</a></li>
           <li><a href="#editors">Editors</a></li>
           <li><a href="#submit">Submit</a></li>
           <li><a href="#issue">Issues</a></li>
@@ -105,7 +105,7 @@
         <div>9560399329</div>
         <div>Email Id</div>
         <div><a href="mailto:naveengrover.43@delhi.gov.in">naveengrover.43@delhi.gov.in</a></div>
-                <div>Address</div>
+        <div>Address</div>
         <div>R No. 121, Academic Block, IHBAS, Dilshad Garden,<br>Delhi: 110095</div>
       </div>
 
@@ -129,10 +129,9 @@
       </div>
     </section>
 
-
     <!-- EDITORIAL BOARD -->
-    <section id="editorial board" class="section-card" aria-labelledby="editorial board-heading">
-      <h2 id="editorial board-heading">Editorial Board</h2>
+    <section id="editorial-board" class="section-card" aria-labelledby="editorial-board-heading">
+      <h2 id="editorial-board-heading">Editorial Board</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
         <div class="card">
           <h4 style="margin-bottom: 0.5rem;">Dr. R.K. Dhamija</h4>
@@ -170,7 +169,6 @@
           <p style="margin: 0.25rem 0; color: var(--gray-600);">32 Killarney Road, Frankton Hamilton, New Zealand</p>
           <p style="margin: 0.25rem 0; font-size: 0.875rem;"><a
               href="mailto:fernandezsandhya@gmail.com">fernandezsandhya@gmail.com</a></p>
-
         </div>
 
         <div class="card">
@@ -187,16 +185,14 @@
 
         <div class="card">
           <h4 style="margin-bottom: 0.5rem;">Dr. G S Kaloiya</h4>
-          <p style="margin: 0.25rem 0; color: var(--gray-600);">Professor of Clinical Psychology
-          </p>
+          <p style="margin: 0.25rem 0; color: var(--gray-600);">Professor of Clinical Psychology</p>
           <p style="margin: 0.25rem 0; color: var(--gray-600);">National Drug Dependence Treatment Centre (NDDTC),
             AIIMS, New Delhi</p>
           <p style="margin: 0.25rem 0; font-size: 0.875rem;"><a href="mailto:gkaloiya@aiims.edu">gkaloiya@aiims.edu</a>
           </p>
           <p style="margin: 0.25rem 0; font-size: 0.875rem;"><a
               href="https://www.aiims.edu/index.php/en/component/content/article/201-national_drug_dependence_treatment_center/6729-dr-gauri-shanker-kaloiya"
-              target="_blank" rel="noopener">View
-              Profile</a></p>
+              target="_blank" rel="noopener">View Profile</a></p>
         </div>
       </div>
     </section>
@@ -212,7 +208,6 @@
         <p style="margin: 0.25rem 0; color: var(--gray-700);">Room No. 121, Academic Block, IHBAS, Delhi–110095</p>
         <p style="margin: 0.25rem 0;"><strong>Email:</strong> <a
             href="mailto:jamh.editor@gmail.com">jamh.editor@gmail.com</a></p>
-
       </div>
 
       <h3 style="color: var(--primary-700); margin-top: 2.5rem; margin-bottom: 1.5rem;">Associate Editors</h3>
@@ -266,7 +261,7 @@
 
     <!-- CONTENTS -->
     <section id="contents" class="section-card" aria-labelledby="contents-heading">
-      <h2 id="contents-heading">Current Issue – Volume 1 Issue 2 (Oct-Dec 2025)</h2>
+      <h2 id="contents-heading">Current Issue – Volume 2, Issue 1 (July-September 2026)</h2>
 
       <div class="paper" role="article">
         <h3><a href="articles/Editorial.pdf" target="_blank" rel="noopener">From the Editor's Desk</a></h3>
@@ -278,7 +273,6 @@
       <h2 id="issue-heading">Published Issues</h2>
 
       <div style="margin-top: 1.5rem;">
-        <!-- Issues will be loaded dynamically -->
         <div id="issues-container">
           <div style="text-align: center; padding: 2rem; color: var(--gray-500);">
             <p>📚 Preparing latest issues...</p>
@@ -310,7 +304,6 @@
   </footer>
 
   <script>
-    // Add scrolled class to header
     const header = document.getElementById('mainHeader');
     window.addEventListener('scroll', () => {
       if (window.scrollY > 50) {
@@ -320,7 +313,6 @@
       }
     }, { passive: true });
 
-    // Smooth scroll highlight for navigation
     const sections = document.querySelectorAll('main section[id]');
     const navLinks = document.querySelectorAll('nav a');
 
@@ -353,7 +345,6 @@
   <script src="assets/issues-data.js"></script>
   <script src="assets/articles-loader.js"></script>
   <script>
-    // Load and display issues dynamically
     async function loadIssues() {
       const container = document.getElementById('issues-container');
 
@@ -369,7 +360,16 @@
           return;
         }
 
-        // Group issues by volume
+        const latestIssue = [...issues].sort((a, b) => {
+          if (Number(b.volume) !== Number(a.volume)) return Number(b.volume) - Number(a.volume);
+          return Number(b.issue) - Number(a.issue);
+        })[0];
+
+        const contentsHeading = document.getElementById('contents-heading');
+        if (latestIssue && contentsHeading) {
+          contentsHeading.textContent = `Current Issue – ${latestIssue.title}`;
+        }
+
         const volumeGroups = {};
         issues.forEach(issue => {
           if (!volumeGroups[issue.volume]) {
@@ -378,7 +378,6 @@
           volumeGroups[issue.volume].push(issue);
         });
 
-        // Render grouped issues
         let html = '';
         Object.keys(volumeGroups).sort().forEach(volume => {
           const volumeIssues = volumeGroups[volume];
@@ -431,7 +430,6 @@
       }
     }
 
-    // Load issues when page loads
     loadIssues();
   </script>
 </body>
