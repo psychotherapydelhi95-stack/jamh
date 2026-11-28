@@ -352,16 +352,16 @@ window.JAMH_DATA = {
                     "order": 1,
                     "articles": [
                         {
-                            "title": "Digital Detox and Reward Circuitry Regulation in Emerging Adulthood: A Narrative Review",
-                            "authors": "Ananya Verma and Kavita Deshmukh",
-                            "pages": "1–6",
-                            "viewUrl": "articles/vol2-issue2/digital-detox-dopamine-regulation-youth.pdf"
+                            "title": "Mapping the Paradox of Disconnectivity: A Scoping Review of Digital Detox and Right to Disconnect in the Modern Workplace",
+                            "authors": "Sanyukta A. Kulkarni and Hemangi R. Patode",
+                            "pages": "3–8",
+                            "viewUrl": "articles/vol2-issue2/disconnectivity-scoping-review-workplace.pdf"
                         },
                         {
-                            "title": "Family Cohesion and Relapse Resilience in Substance Use Disorders: A Systematic Synthesis",
-                            "authors": "Deepak Nair and Meenakshi Iyer",
-                            "pages": "7–12",
-                            "viewUrl": "articles/vol2-issue2/family-cohesion-relapse-resilience-sud.pdf"
+                            "title": "Integrating Ayurveda with Expressive Arts: A Holistic Approach to Mental Well-Being",
+                            "authors": "Tania Chandra",
+                            "pages": "9–15",
+                            "viewUrl": "articles/vol2-issue2/integrating-ayurveda-expressive-arts.pdf"
                         }
                     ]
                 },
@@ -370,40 +370,40 @@ window.JAMH_DATA = {
                     "order": 2,
                     "articles": [
                         {
-                            "title": "Academic Burnout, Coping Strategies, and Sleep Quality Among Postgraduate Students",
-                            "authors": "Siddharth Kulkarni, Neha Chatterjee, and Raghavendra Rao",
-                            "pages": "13–19",
-                            "viewUrl": "articles/vol2-issue2/academic-burnout-coping-postgraduate-students.pdf"
+                            "title": "Effects of Mandala Art in Increasing Self-Awareness and Decreasing Anxiety",
+                            "authors": "Srushti Shah and Arvind Kakulte",
+                            "pages": "16–20",
+                            "viewUrl": "articles/vol2-issue2/effects-mandala-art-self-awareness-anxiety.pdf"
                         },
                         {
-                            "title": "Trait Mindfulness and Cue-Induced Craving Reactivity Among College Tobacco Users",
-                            "authors": "Priyanka Menon, Harishankar Tiwari, and Farhan Siddiqui",
-                            "pages": "20–25",
-                            "viewUrl": "articles/vol2-issue2/mindfulness-craving-reactivity-college-smokers.pdf"
+                            "title": "Gender Differences in Stress, Anxiety, and Depression: A Study of First-Year College Students",
+                            "authors": "Shilpa Salve and Pradnya Kulkarni",
+                            "pages": "21–24",
+                            "viewUrl": "articles/vol2-issue2/gender-differences-stress-anxiety-depression-dass.pdf"
                         },
                         {
-                            "title": "Self-Compassion, Shame Proneness, and Help-Seeking Attitudes Among Young Adults",
-                            "authors": "Ritika Sengupta, Tarun Joshi, and Pooja Kulkarni",
-                            "pages": "26–31",
-                            "viewUrl": "articles/vol2-issue2/self-compassion-shame-recovery-young-adults.pdf"
+                            "title": "ADHD in Adults with Internalizing Disorders: A Cross-Sectional Study Conducted in a Nepalese Psychotherapy Clinic",
+                            "authors": "Damber Raj Bhatta",
+                            "pages": "25–28",
+                            "viewUrl": "articles/vol2-issue2/adhd-adults-internalizing-disorders-nepal.pdf"
                         },
                         {
-                            "title": "Workplace Telepressure, Boundary Control, and Emotional Exhaustion Among Early-Career Professionals",
-                            "authors": "Aditya Kulkarni, Shruti Deshpande, and Vivek Malhotra",
-                            "pages": "32–38",
-                            "viewUrl": "articles/vol2-issue2/workplace-telepressure-emotional-exhaustion-professionals.pdf"
+                            "title": "Impact of Parent, Adult, and Child Ego States on Big Five Personality Traits Among Young Adults",
+                            "authors": "A. V. Shreya and P. Goyal",
+                            "pages": "29–33",
+                            "viewUrl": "articles/vol2-issue2/parent-adult-child-ego-states-big-five.pdf"
                         },
                         {
-                            "title": "Campus Belonging, Psychological Resilience, and Adjustment Among First-Year Undergraduate Students",
-                            "authors": "Nandini Raghavan, Karthik Subramanian, and Sneha Patwardhan",
-                            "pages": "39–45",
-                            "viewUrl": "articles/vol2-issue2/peer-belonging-resilience-first-year-students.pdf"
+                            "title": "Shifting Perspective: Attachment Styles and Youth's Attitudes Toward Infidelity",
+                            "authors": "Akansha Mandhania, Mandeep Sandhu, Trupti Kothari, and Azmat Jahan",
+                            "pages": "34–39",
+                            "viewUrl": "articles/vol2-issue2/attachment-styles-youth-attitudes-infidelity.pdf"
                         }
                     ]
                 }
             ],
             "articleCount": 7
-        }
+        } 
     ],
     "totalIssues": 6,
     "lastUpdated": "2026-11-28T23:29:00.000Z"
