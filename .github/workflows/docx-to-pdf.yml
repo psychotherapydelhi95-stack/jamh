@@ -8,6 +8,9 @@ on:
       - "articles/vol2-issue1/*.docx"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-pdfs:
     runs-on: ubuntu-latest
@@ -17,6 +20,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: true
 
       - name: Install LibreOffice
         run: |
@@ -35,8 +39,15 @@ jobs:
           git add articles/vol2-issue1/*.pdf
           if ! git diff --staged --quiet; then
             git commit -m "Build Volume 2 Issue 1 article PDFs"
-            git pull --rebase origin main
-            git push origin main
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin main; then
+                break
+              fi
+              echo "Push attempt $attempt failed; retrying..."
+              sleep 2
+            done
           else
             echo "No new or updated PDFs to commit."
           fi
