@@ -170,10 +170,6 @@
     <script src="assets/issues-data.js"></script>
     <script src="assets/articles-loader.js"></script>
     <script>
-        // Get issue ID from URL parameter (defaults to Volume 2, Issue 1 if not specified)
-        const urlParams = new URLSearchParams(window.location.search);
-        const issueId = urlParams.get('id') || 'vol2-issue1';
-
         // Header scroll effect
         const header = document.getElementById('mainHeader');
         window.addEventListener('scroll', () => {
@@ -184,36 +180,78 @@
             }
         }, { passive: true });
 
+        function findMatchingIssue(issues, params) {
+            if (!Array.isArray(issues) || issues.length === 0) return null;
+
+            const volParam = params.get('vol') || params.get('volume');
+            const issParam = params.get('issue');
+            const idParam = params.get('id') || params.get('title');
+
+            if (volParam !== null && issParam !== null && volParam !== '' && issParam !== '') {
+                const targetVol = Number(volParam);
+                const targetIss = Number(issParam);
+                const exact = issues.find(
+                    item => Number(item.volume) === targetVol && Number(item.issue) === targetIss
+                );
+                if (exact) return exact;
+            }
+
+            if (idParam) {
+                const norm = decodeURIComponent(idParam).trim().toLowerCase();
+                const byIdOrTitle = issues.find(item =>
+                    String(item.id || '').toLowerCase() === norm ||
+                    String(item.title || '').toLowerCase() === norm ||
+                    String(item.title || '').toLowerCase().includes(norm)
+                );
+                if (byIdOrTitle) return byIdOrTitle;
+
+                const slugMatch = norm.match(/^vol(\d+)[-_]?issue(\d+)$/);
+                if (slugMatch) {
+                    const targetVol = Number(slugMatch[1]);
+                    const targetIss = Number(slugMatch[2]);
+                    const bySlug = issues.find(
+                        item => Number(item.volume) === targetVol && Number(item.issue) === targetIss
+                    );
+                    if (bySlug) return bySlug;
+                }
+            }
+
+            // If no query parameters were provided at all, default to the latest issue
+            if (!volParam && !issParam && !idParam) {
+                return [...issues].sort((a, b) => {
+                    if (Number(b.volume) !== Number(a.volume)) return Number(b.volume) - Number(a.volume);
+                    return Number(b.issue) - Number(a.issue);
+                })[0] || null;
+            }
+
+            return null;
+        }
+
         // Load and display issue
         async function loadIssue() {
             const headerEl = document.getElementById('issue-header');
             const containerEl = document.getElementById('articles-container');
 
             try {
-                const requestedId = decodeURIComponent(issueId);
-                let issue = await getIssue(requestedId);
+                const params = new URLSearchParams(window.location.search);
+                const issues = typeof getIssues === 'function'
+                    ? await getIssues()
+                    : ((window.JAMH_DATA && window.JAMH_DATA.issues) || []);
 
-                // Fallback match by volume/issue or slug if loader matches by title only
-                if (!issue && window.JAMH_DATA && Array.isArray(window.JAMH_DATA.issues)) {
-                    const norm = requestedId.trim().toLowerCase();
-                    issue = window.JAMH_DATA.issues.find(item =>
-                        String(item.id || '').toLowerCase() === norm ||
-                        String(item.title || '').toLowerCase() === norm ||
-                        String(item.title || '').toLowerCase().includes(norm) ||
-                        (norm.includes('vol2') && norm.includes('issue1') && Number(item.volume) === 2 && Number(item.issue) === 1)
-                    ) || window.JAMH_DATA.issues[0] || null;
-                }
+                const issue = findMatchingIssue(issues, params);
 
                 if (!issue) {
-                    showError(`Issue not found: ${issueId}`);
+                    const desc = `vol=${params.get('vol') || ''}, issue=${params.get('issue') || ''}, id=${params.get('id') || ''}`;
+                    showError(`Requested issue not found (${desc}).`);
                     return;
                 }
 
-                document.getElementById('page-title').textContent = `${issue.title || `Volume ${issue.volume}, Issue ${issue.issue}`} | JAMH`;
+                const headingTitle = `Volume ${issue.volume}, Issue ${issue.issue}`;
+                document.getElementById('page-title').textContent = `${issue.title || headingTitle} | JAMH`;
 
                 headerEl.innerHTML = `
-          <h1>Volume ${issue.volume}, Issue ${issue.issue}</h1>
-          <p class="issue-meta">${issue.period} • ISSN 3107-8338 (Print)</p>
+          <h1>${headingTitle}</h1>
+          <p class="issue-meta">${issue.period || ''} • ISSN 3107-8338 (Print)</p>
         `;
 
                 if (issue.sections && issue.sections.length > 0) {
