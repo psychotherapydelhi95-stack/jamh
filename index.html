@@ -504,7 +504,24 @@
 
         const contentsHeading = document.getElementById('contents-heading');
         if (latestIssue && contentsHeading) {
-          contentsHeading.textContent = `Current Issue – ${latestIssue.title}`; }  const volumeGroups = {}; issues.forEach(issue => { if (!volumeGroups[issue.volume]) { volumeGroups[issue.volume] = []; } volumeGroups[issue.volume].push(issue); });  let html = ''; Object.keys(volumeGroups).sort().forEach(volume => { const volNum = Number(volume); const volumeIssues = volumeGroups[volume]; const minIssue = Math.min(...volumeIssues.map(i => i.issue)); const maxIssue = Math.max(...volumeIssues.map(i => i.issue)); const panelId = `editor-info-vol-${volNum}`;
+          contentsHeading.textContent = `Current Issue – ${latestIssue.title}`;
+        }
+
+        const volumeGroups = {};
+        issues.forEach(issue => {
+          if (!volumeGroups[issue.volume]) {
+            volumeGroups[issue.volume] = [];
+          }
+          volumeGroups[issue.volume].push(issue);
+        });
+
+        let html = '';
+        Object.keys(volumeGroups).sort().forEach(volume => {
+          const volNum = Number(volume);
+          const volumeIssues = volumeGroups[volume];
+          const minIssue = Math.min(...volumeIssues.map(i => i.issue));
+          const maxIssue = Math.max(...volumeIssues.map(i => i.issue));
+          const panelId = `editor-info-vol-${volNum}`;
 
           html += `
             <div class="volume-group-block" style="margin-bottom: 2rem;">
@@ -543,4 +560,48 @@
                 </button>
                 <button type="button" class="board-name-btn" aria-expanded="false"
                   onclick="toggleEditorInfo('${panelId}', '<strong>Dr. Ujjawal Sharma</strong> — Assistant Professor Psychology Jammu University', this)">
-                  Dr. U
+                  Dr. Ujjawal Sharma
+                </button>
+              </div>
+              <div id="${panelId}" class="board-info-panel" role="region" aria-live="polite"></div>
+            `;
+          }
+
+          volumeIssues.sort((a, b) => Number(a.issue) - Number(b.issue)).forEach(issue => {
+            const issueUrl = `issue.html?vol=${encodeURIComponent(issue.volume)}&issue=${encodeURIComponent(issue.issue)}`;
+            html += `
+              <div class="card" style="margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                  <div>
+                    <h4 style="margin: 0 0 0.25rem 0; color: var(--primary-700);">
+                      <a href="${issueUrl}" style="text-decoration: none; color: inherit;">${issue.title}</a>
+                    </h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: var(--gray-600);">
+                      ${issue.articleCount ? `${issue.articleCount} articles` : 'Published issue'}
+                    </p>
+                  </div>
+                  <a href="${issueUrl}" class="btn btn-secondary">View Issue</a>
+                </div>
+              </div>
+            `;
+          });
+
+          html += `</div>`;
+        });
+
+        container.innerHTML = html;
+      } catch (err) {
+        console.error('Error loading issues:', err);
+        container.innerHTML = `
+          <div style="text-align: center; padding: 2rem; color: var(--gray-500);">
+            <p>Unable to load issues at the moment.</p>
+          </div>
+        `;
+      }
+    }
+
+    loadIssues();
+  </script>
+</body>
+
+</html>
