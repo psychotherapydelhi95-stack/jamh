@@ -1,5 +1,6 @@
 // Global variable to store issues data locally
-window.JAMH_DATA = {
+window.JAMH_DATA =
+{
     "success": true,
     "issues": [
         {
@@ -90,13 +91,13 @@ window.JAMH_DATA = {
                         {
                             "title": "The Neurobiology of Addiction",
                             "authors": "A Systematic Review, Mahek M and Dr. Surender Kumar Dhalwal",
-                            "pages": "",
+                            "pages": "2–16",
                             "viewUrl": "articles/vol1-issue2/neurobiology-addiction.pdf"
                         },
                         {
                             "title": "From Experimentation to Dependency",
                             "authors": "Understanding the Development and Consequences of Addiction in Youth, Srishti Singh",
-                            "pages": "",
+                            "pages": "14–23",
                             "viewUrl": "articles/vol1-issue2/experimentation-dependency.pdf"
                         }
                     ]
@@ -108,31 +109,31 @@ window.JAMH_DATA = {
                         {
                             "title": "Beyond the Call of Duty",
                             "authors": "Exploring the Connection Between Excessive Work and Perfectionistic Tendencies in Primary School Teachers of Gwalior, Aashna Saxena et al",
-                            "pages": "",
+                            "pages": "74–83",
                             "viewUrl": "articles/vol1-issue2/beyond-call-of-duty.pdf"
                         },
                         {
                             "title": "A Study of Depressive Behaviour and Social Adjustment of Neurotic and Drug Addicts",
                             "authors": "Sarvesh Kumari and Dr. Suneel Chaudhary",
-                            "pages": "",
+                            "pages": "56–69",
                             "viewUrl": "articles/vol1-issue2/depressive-behaviour.pdf"
                         },
                         {
                             "title": "A Study of Smartphone Addiction and Mental Health among Adolescents Preparing for NEET",
                             "authors": "Ashish Shukla and Dr. Deepshikha Mittal",
-                            "pages": "",
+                            "pages": "35–39",
                             "viewUrl": "articles/vol1-issue2/smartphone-addiction.pdf"
                         },
                         {
                             "title": "Trapped in the Game",
                             "authors": "Unraveling the Correlation Between Fear of Missing Out Peer Pressure and Academic Decline with Internet Gaming Addiction, Mayuresh Namdeo et al",
-                            "pages": "",
+                            "pages": "41–52",
                             "viewUrl": "articles/vol1-issue2/trapped-in-game.pdf"
                         },
                         {
                             "title": "Unraveling the Fragility of Willpower",
                             "authors": "Exploring the Role of Emotional Resilience and Social Perception in Substance Abuse Recovery, Shruti Sharma and Aditi Bhatia",
-                            "pages": "",
+                            "pages": "25–34",
                             "viewUrl": "articles/vol1-issue2/fragility-willpower.pdf"
                         }
                     ]
@@ -144,7 +145,7 @@ window.JAMH_DATA = {
                         {
                             "title": "A Case Study on Psychosocial Management of Addiction",
                             "authors": "Nabanita Hazarika",
-                            "pages": "",
+                            "pages": "86–90",
                             "viewUrl": "articles/vol1-issue2/psychosocial-management.pdf"
                         }
                     ]
@@ -165,13 +166,13 @@ window.JAMH_DATA = {
                         {
                             "title": "The Binge Watching–Loneliness Paradox: Exploring the Relationship and Cognitive Consequences",
                             "authors": "Milisha Prasad and Vikas Kumar Sharma",
-                            "pages": "",
+                            "pages": "2–12",
                             "viewUrl": "articles/vol1-issue3/binge-watching-loneliness-paradox.pdf"
                         },
                         {
                             "title": "Efficacy of Neurofeedback in Substance Use Disorder",
                             "authors": "Ms. Yashi Srivastava and Mr. Satyadhar Dwivedi",
-                            "pages": "",
+                            "pages": "14–21",
                             "viewUrl": "articles/vol1-issue3/efficacy-of-neurofeedback-in-sud.pdf"
                         }
                     ]
@@ -183,31 +184,31 @@ window.JAMH_DATA = {
                         {
                             "title": "Examining the Relationship Between Internet Addiction and Loneliness in College Students",
                             "authors": "Naisha Singh and Dr. Deepak Kumar",
-                            "pages": "",
+                            "pages": "22–25",
                             "viewUrl": "articles/vol1-issue3/internet-addiction-and-loneliness.pdf"
                         },
                         {
                             "title": "The Impact of Neuroticism on Subjective Well-Being and Leisure Satisfaction",
                             "authors": "Kajol Santosh Singh and Dr. Arvind Kakulte",
-                            "pages": "",
+                            "pages": "28–32",
                             "viewUrl": "articles/vol1-issue3/neuroticism-subjective-wellbeing-leisure.pdf"
                         },
                         {
                             "title": "Predictors of Death Anxiety Among Cancer Patients: The Role of Personality Traits",
                             "authors": "Imonenla N Imsong and Lovika P. Shikhu",
-                            "pages": "",
+                            "pages": "32–45",
                             "viewUrl": "articles/vol1-issue3/predictors-of-death-anxiety-cancer.pdf"
                         },
                         {
                             "title": "Digital Dependency and Sleep Quality Among Young Adults Across Academic Disciplines and Educational Levels",
                             "authors": "Impolong Changkiri and Lovika P. Shikhu",
-                            "pages": "",
+                            "pages": "44–56",
                             "viewUrl": "articles/vol1-issue3/digital-dependency-and-sleep-quality.pdf"
                         },
                         {
                             "title": "Digital Dependence in the Form of Cyberchondrias in Cancer Journey",
                             "authors": "Sanjog Gill and Dr. Neha Jain",
-                            "pages": "",
+                            "pages": "58–63",
                             "viewUrl": "articles/vol1-issue3/cyberchondria-in-cancer-journey.pdf"
                         }
                     ]
@@ -228,13 +229,13 @@ window.JAMH_DATA = {
                         {
                             "title": "When Work Feels Right: Exploring the Psychological Well-Being Benefits of Job Satisfaction Among Gen Z Workers",
                             "authors": "Ajit Kumar and Dr. Janak Kumari Shrivastava",
-                            "pages": "",
+                            "pages": "2–18",
                             "viewUrl": "articles/vol1-issue4/job-satisfaction-wellbeing-gen-z.pdf"
                         },
                         {
                             "title": "Interventions for Digital Addiction and Mindful Usage",
                             "authors": "Madhusweta Sharma, Tandrali Kalita, and Dr. Bidita Das",
-                            "pages": "",
+                            "pages": "22–34",
                             "viewUrl": "articles/vol1-issue4/interventions-digital-addiction-mindful-usage.pdf"
                         }
                     ]
@@ -246,31 +247,31 @@ window.JAMH_DATA = {
                         {
                             "title": "Psychological Impact of Problematic Social Media Usage",
                             "authors": "Ujjwal Sharma, Divya Sharma, Anushvi Sharma, Jagmeet Kour, and Taniya Sharma",
-                            "pages": "",
+                            "pages": "36–51",
                             "viewUrl": "articles/vol1-issue4/psychological-impact-problematic-social-media.pdf"
                         },
                         {
                             "title": "A Study on the Mental Health of Urban Middle-Class Women in Nagaland",
                             "authors": "M Aying Walem and Dr. Limala",
-                            "pages": "",
+                            "pages": "54–67",
                             "viewUrl": "articles/vol1-issue4/mental-health-urban-middle-class-women-nagaland.pdf"
                         },
                         {
                             "title": "The Role of Mentalization in Mediating the Relationship Between Attachment and Perceived Stress among University Students",
                             "authors": "Jason Puro",
-                            "pages": "",
+                            "pages": "67–80",
                             "viewUrl": "articles/vol1-issue4/mentalization-attachment-perceived-stress.pdf"
                         },
                         {
                             "title": "Mentalization and Alexithymia among Adolescents With and Without Exposure to Trauma",
                             "authors": "Kezhasenuo Kesiezie and Lovika P. Shikhu",
-                            "pages": "",
+                            "pages": "84–98",
                             "viewUrl": "articles/vol1-issue4/mentalization-alexithymia-adolescents-trauma.pdf"
                         },
                         {
                             "title": "Parental Sense of Competence in Raising Children with Intellectual and Developmental Disabilities",
                             "authors": "Sopfunuo Licey Vizo and Lovika P. Shikhu",
-                            "pages": "",
+                            "pages": "102–111",
                             "viewUrl": "articles/vol1-issue4/parental-sense-competence-idd.pdf"
                         }
                     ]
@@ -309,7 +310,7 @@ window.JAMH_DATA = {
                         {
                             "title": "AI Companions and Loneliness Among Young Adults",
                             "authors": "Tanya Kaushik and A. Dutta",
-                            "pages": "13–21",
+                            "pages": "13–19",
                             "viewUrl": "articles/vol2-issue1/ai-companions-loneliness-young-adults.pdf"
                         },
                         {
@@ -333,7 +334,7 @@ window.JAMH_DATA = {
                         {
                             "title": "Happiness and Its Correlates",
                             "authors": "Roopal Bhardwaj and Kriti Vyas",
-                            "pages": "38–44",
+                            "pages": "38–43",
                             "viewUrl": "articles/vol2-issue1/happiness-and-its-correlates.pdf"
                         }
                     ]
@@ -354,13 +355,13 @@ window.JAMH_DATA = {
                         {
                             "title": "Mapping the Paradox of Disconnectivity: A Scoping Review of Digital Detox and Right to Disconnect in the Modern Workplace",
                             "authors": "Sanyukta A. Kulkarni and Hemangi R. Patode",
-                            "pages": "3–8",
+                            "pages": "3–12",
                             "viewUrl": "articles/vol2-issue2/disconnectivity-scoping-review-workplace.pdf"
                         },
                         {
                             "title": "Integrating Ayurveda with Expressive Arts: A Holistic Approach to Mental Well-Being",
                             "authors": "Tania Chandra",
-                            "pages": "9–15",
+                            "pages": "9–19",
                             "viewUrl": "articles/vol2-issue2/integrating-ayurveda-expressive-arts.pdf"
                         }
                     ]
@@ -372,31 +373,31 @@ window.JAMH_DATA = {
                         {
                             "title": "Effects of Mandala Art in Increasing Self-Awareness and Decreasing Anxiety",
                             "authors": "Srushti Shah and Arvind Kakulte",
-                            "pages": "16–20",
+                            "pages": "16–21",
                             "viewUrl": "articles/vol2-issue2/effects-mandala-art-self-awareness-anxiety.pdf"
                         },
                         {
                             "title": "Gender Differences in Stress, Anxiety, and Depression: A Study of First-Year College Students",
                             "authors": "Shilpa Salve and Pradnya Kulkarni",
-                            "pages": "21–24",
+                            "pages": "21–26",
                             "viewUrl": "articles/vol2-issue2/gender-differences-stress-anxiety-depression-dass.pdf"
                         },
                         {
                             "title": "ADHD in Adults with Internalizing Disorders: A Cross-Sectional Study Conducted in a Nepalese Psychotherapy Clinic",
                             "authors": "Damber Raj Bhatta",
-                            "pages": "25–28",
+                            "pages": "25–29",
                             "viewUrl": "articles/vol2-issue2/adhd-adults-internalizing-disorders-nepal.pdf"
                         },
                         {
                             "title": "Impact of Parent, Adult, and Child Ego States on Big Five Personality Traits Among Young Adults",
                             "authors": "A. V. Shreya and P. Goyal",
-                            "pages": "29–33",
+                            "pages": "29–34",
                             "viewUrl": "articles/vol2-issue2/parent-adult-child-ego-states-big-five.pdf"
                         },
                         {
                             "title": "Shifting Perspective: Attachment Styles and Youth's Attitudes Toward Infidelity",
                             "authors": "Akansha Mandhania, Mandeep Sandhu, Trupti Kothari, and Azmat Jahan",
-                            "pages": "34–39",
+                            "pages": "34–40",
                             "viewUrl": "articles/vol2-issue2/attachment-styles-youth-attitudes-infidelity.pdf"
                         }
                     ]
